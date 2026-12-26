@@ -63,9 +63,4 @@ if (message.subtype !== undefined) return;
 await say(`to make pizza, i think you need dough and some more stuff :/ <@${message.user}>!`);
 });
 
-
-await app.start(process.env.PORT || 3000);
-app.logger.info("KABOOM! App is App-ing");
-
-
 export default { fetch: receiver.fetch };
