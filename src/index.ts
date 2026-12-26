@@ -16,6 +16,11 @@ const app = new App({
         }
     });
 
+    app.event("member_left_channel", async ({ event, say }) => {
+        if (event.channel == process.env.CHANNEL_ID) {
+            await say(`<@${event.user}> left. bohoo :(`);
+        }
+    });
 
     app.command("/hello", async ({ command, ack, say }) => {
         await ack();
@@ -41,6 +46,19 @@ const app = new App({
 
     //     await say({randomFact});
     // });
+
+    app.message(/space/i, async ({ message, say }) => {
+    if (message.subtype === 'bot_message') return;
+    if (message.subtype !== undefined) return;
+    await say(`SPACE? YOU MEAN TO SAY SPACE? WHAT ABOUT SPACE? I LOVE SPACE, IT IS SO COOL! <@${message.user}>!`);
+    });
+
+    app.message(/pizza/i, async ({ message, say }) => {
+    if (message.subtype === 'bot_message') return;
+    if (message.subtype !== undefined) return;
+    await say(`to make pizza, i think you need dough and some more stuff :/ <@${message.user}>!`);
+    });
+
 
     await app.start(process.env.PORT || 3000);
     app.logger.info("KABOOM! App is App-ing");
