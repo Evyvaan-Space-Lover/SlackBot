@@ -12,9 +12,35 @@ const app = new App({
 
     app.event("member_joined_channel", async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`<@${event.user}> just left the atmosphere and docked the station owO`);
+            await say(`<@${event.user}> just left the atmosphere and docked the with station OwO`);
         }
     });
+
+
+    app.command("/hello", async ({ command, ack, say }) => {
+        await ack();
+        await say(`hewwo, <@${command.user_id}>! how are you :3`);
+    });
+
+    app.command("/goodbye", async ({ command, ack, say }) => {
+        await ack();
+        await say(`toodles, <@${command.user_id}>! see you later :3`);
+    });
+
+    app.command("/sad", async ({ command, ack, say }) => {
+        await ack();
+        await say(`aww, <@${command.user_id}>! don't be sad! im here with you bucko </3`);
+    });
+
+    const spaceFacts = ["One day on Venus is longer than one year on Venus.","Neutron stars can spin up to 600 times per second.","There is a giant cloud of alcohol in Sagittarius B2 that smells like raspberries.","Footprints on the Moon will stay there for millions of years because there is no wind.","Saturn is the only planet in our solar system that could float in water.","Space is completely silent because there is no air to carry sound waves."];
+
+    // app.command("/space-facts", async ({command, ack, respond}) => {
+    //     await ack();
+
+    //     const randomFact = spaceFacts[Math.floor(Math.random() * spaceFacts.length)];
+
+    //     await say({randomFact});
+    // });
 
     await app.start(process.env.PORT || 3000);
     app.logger.info("KABOOM! App is App-ing");
